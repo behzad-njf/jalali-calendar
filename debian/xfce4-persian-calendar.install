@@ -1,0 +1,5 @@
+usr/lib/*/xfce4/panel/plugins/libpersian-calendar.so
+usr/share/xfce4/panel/plugins/persian-calendar.desktop
+usr/share/applications/persian-calendar.desktop
+usr/share/icons/hicolor/scalable/apps/persian-calendar.svg
+usr/share/locale/*

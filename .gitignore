@@ -1,0 +1,11 @@
+build/
+build-*/
+dist/
+
+# Debian packaging output
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/tmp/
+debian/xfce4-persian-calendar/
+debian/*.substvars

@@ -1,0 +1,453 @@
+# English translations for Persian Calendar
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: persian-calendar\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Core calendar names
+msgid "فروردین"
+msgstr "Farvardin"
+
+msgid "اردیبهشت"
+msgstr "Ordibehesht"
+
+msgid "خرداد"
+msgstr "Khordad"
+
+msgid "تیر"
+msgstr "Tir"
+
+msgid "مرداد"
+msgstr "Mordad"
+
+msgid "شهریور"
+msgstr "Shahrivar"
+
+msgid "مهر"
+msgstr "Mehr"
+
+msgid "آبان"
+msgstr "Aban"
+
+msgid "آذر"
+msgstr "Azar"
+
+msgid "دی"
+msgstr "Dey"
+
+msgid "بهمن"
+msgstr "Bahman"
+
+msgid "اسفند"
+msgstr "Esfand"
+
+msgid "شنبه"
+msgstr "Saturday"
+
+msgid "یکشنبه"
+msgstr "Sunday"
+
+msgid "دوشنبه"
+msgstr "Monday"
+
+msgid "سه‌شنبه"
+msgstr "Tuesday"
+
+msgid "چهارشنبه"
+msgstr "Wednesday"
+
+msgid "پنج‌شنبه"
+msgstr "Thursday"
+
+msgid "جمعه"
+msgstr "Friday"
+
+msgid "محرم"
+msgstr "Muharram"
+
+msgid "صفر"
+msgstr "Safar"
+
+msgid "ربیع‌الاول"
+msgstr "Rabi al-Awwal"
+
+msgid "ربیع‌الثانی"
+msgstr "Rabi al-Thani"
+
+msgid "جمادی‌الاول"
+msgstr "Jumada al-Awwal"
+
+msgid "جمادی‌الثانی"
+msgstr "Jumada al-Thani"
+
+msgid "رجب"
+msgstr "Rajab"
+
+msgid "شعبان"
+msgstr "Sha'ban"
+
+msgid "رمضان"
+msgstr "Ramadan"
+
+msgid "شوال"
+msgstr "Shawwal"
+
+msgid "ذیقعده"
+msgstr "Dhu al-Qadah"
+
+msgid "ذیحجه"
+msgstr "Dhu al-Hijjah"
+
+# Core tooltip
+msgid "ماه جاری"
+msgstr "Current month"
+
+msgid "تقویم خورشیدی"
+msgstr "Jalali calendar"
+
+msgid "تقویم میلادی"
+msgstr "Gregorian calendar"
+
+msgid "تقویم قمری"
+msgstr "Hijri calendar"
+
+# Shared UI strings
+msgid "امروز"
+msgstr "Today"
+
+msgid "%s %s %s %s، %s %s، %s %s %s %s%s"
+msgstr "%s %s %s %s, %s %s, %s %s %s %s%s"
+
+msgid "، تعطیل"
+msgstr ", holiday"
+
+msgid "اعلان چند روز قبل از رخداد:"
+msgstr "Notify days before event:"
+
+msgid "افزودن"
+msgstr "Add"
+
+msgid "افزودن رخداد"
+msgstr "Add event"
+
+msgid "افزونه تقویم شمسی، قمری و میلادی برای پنل Xfce"
+msgstr "Jalali, Hijri and Gregorian calendar plugin for the Xfce panel"
+
+msgid "انتخاب"
+msgstr "Selected"
+
+msgid "انصراف"
+msgstr "Cancel"
+
+msgid "این رخداد حذف شود؟"
+msgstr "Delete this event?"
+
+msgid "این روز تعطیل است"
+msgstr "This day is a holiday"
+
+msgid "بازگشت به نمای ماه"
+msgstr "Back to month view"
+
+msgid "برای رخداد سالانه (تکرار هر سال)، سال را ۰ بگذارید."
+msgstr "For a yearly recurring event, leave the year as 0."
+
+msgid "برو"
+msgstr "Go"
+
+msgid "بستن"
+msgstr "Close"
+
+msgid "تاریخ"
+msgstr "Date"
+
+msgid "تاریخ شمسی، میلادی یا قمری را وارد کنید؛ مانند ۱۴۰۴/۰۷/۱۵، 2025-10-07 یا ۱۵ مهر ۱۴۰۴."
+msgstr "Enter a Jalali, Gregorian or Hijri date, e.g. 1404/07/15, 2025-10-07 or 15 Mehr 1404."
+
+msgid "تاریخ وارد شده معتبر نیست. نمونه: ۱۴۰۴/۰۷/۱۵ یا 2025-10-07"
+msgstr "Invalid date. Example: 1404/07/15 or 2025-10-07"
+
+msgid "تاریخ:"
+msgstr "Date:"
+
+msgid "تایید"
+msgstr "OK"
+
+msgid "تشخیص خودکار"
+msgstr "Auto detect"
+
+msgid "تعدیل تاریخ قمری (روز):"
+msgstr "Hijri date adjustment (days):"
+
+msgid "تعطیل"
+msgstr "Holiday"
+
+msgid "تعطیلات پیش رو"
+msgstr "Upcoming holidays"
+
+msgid "تعطیلی بعدی"
+msgstr "Next holiday"
+
+msgid "تقویم جلالی"
+msgstr "Persian Calendar"
+
+msgid "تقویم، پوسته و زبان:"
+msgstr "Calendar, theme and language:"
+
+msgid "تنظیمات تقویم جلالی"
+msgstr "Persian Calendar Settings"
+
+msgid "تیره"
+msgstr "Dark"
+
+msgid "ج"
+msgstr "Fr"
+
+msgid "جستجو"
+msgstr "Search"
+
+msgid "حذف"
+msgstr "Delete"
+
+msgid "خودکار"
+msgstr "Auto"
+
+msgid "خورشیدی"
+msgstr "Jalali"
+
+msgid "د"
+msgstr "Mo"
+
+msgid "ذخیره رخدادها ناموفق بود."
+msgstr "Failed to save events."
+
+msgid "رخداد امروز"
+msgstr "Event today"
+
+msgid "رخداد پیش رو"
+msgstr "Upcoming event"
+
+msgid "رخدادها"
+msgstr "Events"
+
+msgid "رخدادها و یادداشت‌های شخصی شما در کنار مناسبت‌های رسمی نمایش داده می‌شوند."
+msgstr "Your personal events and notes are shown next to official occasions."
+
+msgid "رخدادهای شخصی:"
+msgstr "Personal events:"
+
+msgid "رفتن به امروز"
+msgstr "Go to today"
+
+msgid "رفتن به ماه جاری"
+msgstr "Go to current month"
+
+msgid "رنگ روزهای تعطیل:"
+msgstr "Holiday text color:"
+
+msgid "رنگ روزهای عادی:"
+msgstr "Normal text color:"
+
+msgid "روز دیگر"
+msgstr "days later"
+
+msgid "روز هفته و تاریخ (شنبه ۱۲ تیر)"
+msgstr "Weekday and date (Sat 12 Tir)"
+
+msgid "روز هفته، تاریخ و سال (شنبه ۹ تیر ۱۴۰۵)"
+msgstr "Weekday, date and year (Sat 9 Tir 1405)"
+
+msgid "روز و ماه (۱۲ تیر)"
+msgstr "Day and month (12 Tir)"
+
+msgid "روز و ماه عددی (۱۱-۰۴)"
+msgstr "Numeric day and month (11-04)"
+
+msgid "روز:"
+msgstr "Day:"
+
+msgid "روز، ماه و سال (۱۲ تیر ۱۴۰۴)"
+msgstr "Day, month and year (12 Tir 1404)"
+
+msgid "روشن"
+msgstr "Light"
+
+msgid "زبان رابط کاربری:"
+msgstr "Interface language:"
+
+msgid "س"
+msgstr "Tu"
+
+msgid "سال"
+msgstr "Year"
+
+msgid "سال (۰ = هر سال):"
+msgstr "Year (0 = every year):"
+
+msgid "ش"
+msgstr "Sa"
+
+msgid "شخصی"
+msgstr "Personal"
+
+msgid "شمسی"
+msgstr "Jalali"
+
+msgid "شمسی و قمری (۱۲ تیر | ۵ محرم)"
+msgstr "Jalali and Hijri (12 Tir | 5 Muharram)"
+
+msgid "عنوان"
+msgstr "Title"
+
+msgid "عنوان و تاریخ وارد شده معتبر نیست."
+msgstr "The title or date is invalid."
+
+msgid "عنوان:"
+msgstr "Title:"
+
+msgid "فارسی"
+msgstr "Persian"
+
+msgid "فرمت سفارشی:"
+msgstr "Custom format:"
+
+msgid "فعال کردن اعلان یادآوری رخدادها"
+msgstr "Enable desktop event reminders"
+
+msgid "فقط روز (۱۲)"
+msgstr "Day only (12)"
+
+msgid "فقط ماه (تیر)"
+msgstr "Month only (Tir)"
+
+msgid "فونت و رنگ متن پنل:"
+msgstr "Panel font and text color:"
+
+msgid "قالب سفارشی (Custom)..."
+msgstr "Custom format..."
+
+msgid "قمری"
+msgstr "Hijri"
+
+msgid "ماه"
+msgstr "Month"
+
+msgid "ماه بعد"
+msgstr "Next month"
+
+msgid "ماه قبل"
+msgstr "Previous month"
+
+msgid "ماه:"
+msgstr "Month:"
+
+msgid "مدیریت رخدادهای شخصی"
+msgstr "Manage Personal Events"
+
+msgid "مدیریت رخدادهای شخصی..."
+msgstr "Manage personal events..."
+
+msgid "مناسبتی برای این روز ثبت نشده است."
+msgstr "No events recorded for this day."
+
+msgid "میلادی"
+msgstr "Gregorian"
+
+msgid "نحوه نمایش تاریخ در پنل:"
+msgstr "Panel date display:"
+
+msgid "نمایش آیکون تقویم کنار متن"
+msgstr "Show calendar icon next to the label"
+
+msgid "نمایش دکمه تغییر پوسته در سربرگ"
+msgstr "Show theme switch button in the header"
+
+msgid "نمایش سال کامل"
+msgstr "Show full year"
+
+msgid "نمایش ماه"
+msgstr "Show month"
+
+msgid "نوع تقویم:"
+msgstr "Calendar type:"
+
+msgid "هر سال"
+msgstr "Every year"
+
+msgid "ویرایش"
+msgstr "Edit"
+
+msgid "ویرایش رخداد"
+msgstr "Edit event"
+
+msgid "پ"
+msgstr "Th"
+
+msgid "پرش به تاریخ"
+msgstr "Jump to Date"
+
+msgid "پوسته"
+msgstr "Theme"
+
+msgid "پوسته:"
+msgstr "Theme:"
+
+msgid "پیش‌نمایش:"
+msgstr "Preview:"
+
+msgid "چ"
+msgstr "We"
+
+msgid "کامل شمسی و میلادی (۱۲ تیر ۱۴۰۴ | 1 Jul 2024)"
+msgstr "Full Jalali and Gregorian (12 Tir 1404 | 1 Jul 2024)"
+
+msgid "کپی با قالب سفارشی"
+msgstr "Copy with custom format"
+
+msgid "کپی تاریخ شمسی"
+msgstr "Copy Jalali date"
+
+msgid "کپی تاریخ قمری"
+msgstr "Copy Hijri date"
+
+msgid "کپی تاریخ میلادی"
+msgstr "Copy Gregorian date"
+
+msgid "ی"
+msgstr "Su"
+
+msgid "یادآوری رخدادها:"
+msgstr "Event reminders:"
+
+msgid "یادداشت:"
+msgstr "Note:"
+
+msgid "۰"
+msgstr "0"
+
+msgid "۰%s"
+msgstr "0%s"
+
+msgid "انتخاب از تقویم"
+msgstr "Pick from calendar"
+
+msgid "تکرار سالانه (هر سال)"
+msgstr "Repeat yearly (every year)"
+
+msgid "قالب تاریخ: سال/ماه/روز — نمونه: ۱۴۰۴/۰۷/۱۵"
+msgstr "Date format: year/month/day — example: 1404/07/15"
+
+msgid "برای رخداد سالانه فقط ماه و روز را وارد کنید؛ نمونه: ۰۷/۱۵"
+msgstr "For a yearly event enter month and day only; example: 07/15"
+
+msgid "انتخاب تاریخ"
+msgstr "Select date"
+
+msgid "روز مورد نظر را انتخاب کنید."
+msgstr "Choose a day."
+
+msgid "تاریخ وارد شده معتبر نیست. نمونه: ۱۴۰۴/۰۷/۱۵"
+msgstr "Invalid date. Example: 1404/07/15"

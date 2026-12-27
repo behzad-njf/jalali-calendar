@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Persian Calendar
+Name[fa]=تقویم جلالی
+Comment=Persian (Jalali) calendar settings for the Xfce panel
+Comment[fa]=تنظیمات تقویم جلالی برای پنل Xfce
+Exec=xfce4-panel --add=persian-calendar
+Icon=persian-calendar
+Terminal=false
+Categories=Office;Calendar;
