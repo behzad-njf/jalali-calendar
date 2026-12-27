@@ -94,7 +94,7 @@
 - کامپایلر C با پشتیبانی C17 (مثل GCC 14 یا Clang 16)
 - Meson نسخهٔ 1.0 یا جدیدتر و Ninja
 - GTK 3.24+، GLib 2.80+، Gio، Pango
-- libxfce4panel 4.20+، libxfce4ui 4.20+، libxfce4util، libxfconf
+- libxfce4panel 4.18+، libxfce4ui 4.18+، libxfce4util، libxfconf
 - pkg-config
 
 روی Debian/Ubuntu:
@@ -370,7 +370,7 @@ Build requirements:
 - C compiler with C17 support (GCC 14 / Clang 16 or newer)
 - Meson >= 1.0 and Ninja
 - GTK 3.24+, GLib 2.80+, Gio, Pango
-- libxfce4panel 4.20+, libxfce4ui 4.20+, libxfce4util, libxfconf
+- libxfce4panel 4.18+, libxfce4ui 4.18+, libxfce4util, libxfconf
 - pkg-config
 
 Debian / Ubuntu:

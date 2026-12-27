@@ -23,9 +23,31 @@
 #include "pc-user-events.h"
 #include "pc-dateparse.h"
 
+/* Declare the type manually instead of G_DECLARE_FINAL_TYPE: older
+ * libxfce4panel releases (such as 4.18) do not define an autoptr cleanup
+ * function for XfcePanelPlugin, which the G_DECLARE macro chain requires. */
+typedef struct _PersianCalendar PersianCalendar;
+typedef struct _PersianCalendarClass PersianCalendarClass;
+
+GType persian_calendar_get_type(void);
+
 #define PERSIAN_TYPE_CALENDAR (persian_calendar_get_type())
-G_DECLARE_FINAL_TYPE(PersianCalendar, persian_calendar, PERSIAN, CALENDAR,
-                     XfcePanelPlugin)
+#define PERSIAN_CALENDAR(obj) \
+  (G_TYPE_CHECK_INSTANCE_CAST((obj), PERSIAN_TYPE_CALENDAR, PersianCalendar))
+#define PERSIAN_IS_CALENDAR(obj) \
+  (G_TYPE_CHECK_INSTANCE_TYPE((obj), PERSIAN_TYPE_CALENDAR))
+#define PERSIAN_CALENDAR_CLASS(klass) \
+  (G_TYPE_CHECK_CLASS_CAST((klass), PERSIAN_TYPE_CALENDAR, \
+                           PersianCalendarClass))
+#define PERSIAN_IS_CALENDAR_CLASS(klass) \
+  (G_TYPE_CHECK_CLASS_TYPE((klass), PERSIAN_TYPE_CALENDAR))
+#define PERSIAN_CALENDAR_GET_CLASS(obj) \
+  (G_TYPE_INSTANCE_GET_CLASS((obj), PERSIAN_TYPE_CALENDAR, \
+                             PersianCalendarClass))
+
+struct _PersianCalendarClass {
+  XfcePanelPluginClass parent_class;
+};
 
 #define XFCONF_CHANNEL_NAME "persian-calendar"
 #define PROP_DISPLAY_FORMAT "/displayFormat"
