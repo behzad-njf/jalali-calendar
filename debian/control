@@ -20,7 +20,7 @@ Architecture: any
 Multi-Arch: same
 Depends: ${shlibs:Depends},
          ${misc:Depends},
-         xfce4-panel (>= 4.16)
+         xfce4-panel (>= 4.18)
 Description: Persian (Jalali) calendar plugin for the Xfce panel
  A lightweight native Xfce panel plugin showing the Jalali (Persian) date
  with Hijri and Gregorian equivalents, official events and holidays, a popup

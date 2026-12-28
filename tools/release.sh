@@ -21,6 +21,7 @@ tar \
   --exclude='./build' \
   --exclude='./build-*' \
   --exclude='./dist' \
+  --exclude='./release-artifacts' \
   --exclude='./.git' \
   --exclude='./debian/.debhelper' \
   --exclude='./debian/tmp' \

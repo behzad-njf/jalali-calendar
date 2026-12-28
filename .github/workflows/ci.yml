@@ -2,7 +2,12 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
@@ -56,3 +61,180 @@ jobs:
 
       - name: Run tests under ASan/UBSan and Xvfb
         run: xvfb-run -a meson test -C build-asan --print-errorlogs
+
+  package-deb:
+    needs: [build-and-test, sanitizers]
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      deb_name: ${{ steps.meta.outputs.deb_name }}
+      tag: ${{ steps.meta.outputs.tag }}
+      tag_exists: ${{ steps.meta.outputs.tag_exists }}
+      should_release: ${{ steps.meta.outputs.should_release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version and release tag
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(sed -n "s/^  version: '\([^']*\)',/\1/p" meson.build | head -n1)"
+          deb_version="$(sed -n '1s/^[^ ]* (\([^)]*\)).*/\1/p' debian/changelog)"
+          deb_upstream="${deb_version%-*}"
+          if [ -z "$version" ]; then
+            echo "::error::Could not read version from meson.build"
+            exit 1
+          fi
+          if [ "$version" != "$deb_upstream" ]; then
+            echo "::error::meson.build version ($version) does not match debian/changelog ($deb_version)"
+            exit 1
+          fi
+          tag="v$version"
+          deb_name="xfce4-persian-calendar_${deb_version}_amd64.deb"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "deb_name=$deb_name" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "tag_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag_exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null 2>&1 \
+             && gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+            echo "Release $tag already exists; skipping package build."
+          else
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install packaging dependencies
+        if: steps.meta.outputs.should_release == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential meson ninja-build pkg-config \
+            libgtk-3-dev libglib2.0-dev \
+            libxfce4panel-2.0-dev libxfce4ui-2-dev libxfce4util-dev \
+            libxfconf-0-dev xvfb desktop-file-utils \
+            debhelper dpkg-dev fakeroot
+
+      - name: Build Debian package and source tarball
+        if: steps.meta.outputs.should_release == 'true'
+        env:
+          DEB_BUILD_OPTIONS: noautodbgsym
+        run: |
+          set -euo pipefail
+          xvfb-run -a dpkg-buildpackage -us -uc -b
+          tools/release.sh "${{ steps.meta.outputs.version }}" dist
+
+      - name: Verify Debian package
+        if: steps.meta.outputs.should_release == 'true'
+        env:
+          DEB_NAME: ${{ steps.meta.outputs.deb_name }}
+        run: |
+          set -euo pipefail
+          deb="$(readlink -f "../$DEB_NAME")"
+          test -f "$deb"
+          dpkg-deb -I "$deb"
+          multiarch="$(dpkg-architecture -qDEB_HOST_MULTIARCH)"
+          contents="$(dpkg-deb -c "$deb")"
+          for file in \
+            "./usr/lib/${multiarch}/xfce4/panel/plugins/libpersian-calendar.so" \
+            "./usr/share/xfce4/panel/plugins/persian-calendar.desktop" \
+            "./usr/share/applications/persian-calendar.desktop" \
+            "./usr/share/icons/hicolor/scalable/apps/persian-calendar.svg" \
+            "./usr/share/locale/en/LC_MESSAGES/en.mo"; do
+            if ! grep -qF " $file" <<< "$contents"; then
+              echo "::error::Missing $file in $DEB_NAME"
+              exit 1
+            fi
+          done
+          # Install the package the same way users will; apt resolves runtime deps.
+          sudo apt-get install -y --no-install-recommends "$deb"
+          test -f "/usr/lib/${multiarch}/xfce4/panel/plugins/libpersian-calendar.so"
+          test -f /usr/share/xfce4/panel/plugins/persian-calendar.desktop
+          desktop-file-validate /usr/share/applications/persian-calendar.desktop
+          if ldd "/usr/lib/${multiarch}/xfce4/panel/plugins/libpersian-calendar.so" | grep -q 'not found'; then
+            echo "::error::Unresolved shared library dependency in installed plugin"
+            exit 1
+          fi
+
+      - name: Collect release artifacts
+        if: steps.meta.outputs.should_release == 'true'
+        env:
+          DEB_NAME: ${{ steps.meta.outputs.deb_name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-artifacts
+          cp "../$DEB_NAME" release-artifacts/
+          cp "dist/persian-calendar-${VERSION}.tar.gz" release-artifacts/
+          (cd release-artifacts && sha256sum "$DEB_NAME" "persian-calendar-${VERSION}.tar.gz" > SHA256SUMS)
+          ls -lh release-artifacts
+
+      - uses: actions/upload-artifact@v4
+        if: steps.meta.outputs.should_release == 'true'
+        with:
+          name: release-artifacts
+          path: release-artifacts
+          if-no-files-found: error
+
+  release:
+    needs: package-deb
+    if: needs.package-deb.outputs.should_release == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-artifacts
+          path: release-assets
+
+      - name: Create tag and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.package-deb.outputs.tag }}
+          VERSION: ${{ needs.package-deb.outputs.version }}
+          DEB_NAME: ${{ needs.package-deb.outputs.deb_name }}
+          TAG_EXISTS: ${{ needs.package-deb.outputs.tag_exists }}
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find release-assets -type f -print | sort)
+          printf 'Release files:\n'
+          printf '  %s\n' "${files[@]}"
+          notes="$(cat <<EOF
+          ## Install
+
+          \`\`\`bash
+          sudo apt install ./${DEB_NAME}
+          xfce4-panel -r
+          \`\`\`
+
+          After restarting the panel, right-click the Xfce panel → **Panel** → **Add New Items…** → **Persian Calendar**, or launch **Persian Calendar** from the applications menu.
+          EOF
+          )"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${files[@]}" --clobber
+            gh release edit "$TAG" --notes "$notes"
+          else
+            extra=()
+            if [ "$TAG_EXISTS" != "true" ]; then
+              extra+=(--target "$GITHUB_SHA")
+            fi
+            gh release create "$TAG" "${files[@]}" \
+              "${extra[@]}" \
+              --title "Persian Calendar $VERSION" \
+              --generate-notes \
+              --notes "$notes"
+          fi

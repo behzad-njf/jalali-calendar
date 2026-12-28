@@ -83,11 +83,22 @@
 #### آزمون، CI، بستهبندی و مستندات
 - آزمونهای واحد هسته، رخدادهای شخصی، تجزیهٔ تاریخ، آزمون مرزی fuzz و آزمون دودی رابط کاربری (`ui-smoke` که در نبود نمایشگر با کد ۷۷ رد میشود)
 - ساخت با `-Werror` و ساخت با ASan/UBSan
-- گردشکار GitHub Actions برای اعتبارسنجی desktop entry و اجرای آزمونها در Xvfb
+- گردشکار GitHub Actions برای اعتبارسنجی desktop entry، اجرای آزمونها در Xvfb و ساخت و انتشار خودکار بستهٔ Debian (`.deb`) و آرشیو منبع در GitHub Releases هنگام تغییر نسخه
 - بستهبندی Debian (فایلهای `debian/`)، ساخت آرشیو منبع بازتولیدپذیر با `ninja -C build release-tarball`، اسکریپت نصب `install.sh` و حذف `uninstall.sh`
 - مستندات API هسته و افزونههای کمکی در `docs/API.md`
 
 ### نصب آسان
+
+**نصب از بستهٔ Debian (GitHub Releases):**
+
+بستهٔ آمادهٔ `.deb` به‌طور خودکار در صفحهٔ [Releases](https://github.com/behzad-njf/jalali-calendar/releases) منتشر می‌شود. فایل `xfce4-persian-calendar_*.deb` را دانلود و نصب کنید:
+
+```sh
+sudo apt install ./xfce4-persian-calendar_*.deb
+xfce4-panel -r
+```
+
+سپس راست‌کلیک روی پنل → **Panel** → **Add New Items…** → **Persian Calendar**، یا اجرای `xfce4-panel --add=persian-calendar`. استفاده از `apt install ./file.deb` به‌جای `dpkg -i` وابستگی‌های لازم را به‌طور خودکار نصب می‌کند. بستهٔ منتشرشده روی Ubuntu 24.04 (سازگار با Ubuntu 24.04+ و Debian 13+ روی معماری amd64) ساخته می‌شود؛ برای توزیع‌های قدیمی‌تر از سورس با `./install.sh` نصب کنید.
 
 نیازمندیهای ساخت:
 
@@ -184,6 +195,8 @@ dpkg-buildpackage -us -uc
 ```
 
 بستهٔ `xfce4-persian-calendar` شامل کتابخانهٔ افزونه، فایل معرف پنل، میانبر برنامه، آیکون و کاتالوگهای ترجمه است.
+
+برای انتشار خودکار، نسخه را در `meson.build` و `debian/changelog` یکسان افزایش دهید. پس از موفقیت آزمون‌ها، گردش‌کار CI تگ `v<version>` را می‌سازد و فایل‌های `.deb`، آرشیو منبع و `SHA256SUMS` را در GitHub Release منتشر می‌کند. برای اجرای دستی: تب **Actions** → **CI** → **Run workflow**.
 
 ### تنظیمات
 
@@ -359,11 +372,22 @@ executable('my-calendar', 'main.c', dependencies: [pc_core_dep])
 #### Tests, CI, packaging and docs
 - Unit tests for core logic, personal events, date parsing, fuzz-style boundary checks, and a UI smoke test (returns exit code 77 when no display is available)
 - `-Werror` build and ASan/UBSan build
-- GitHub Actions workflow validating the desktop entry and running tests under Xvfb
+- GitHub Actions workflow validating the desktop entry, running tests under Xvfb, and building/publishing the Debian `.deb` package and source tarball to GitHub Releases when the version changes
 - Debian packaging (`debian/`), reproducible source tarball target `ninja -C build release-tarball`, `install.sh` and `uninstall.sh`
 - Reusable API documentation in `docs/API.md`
 
 ### Easy installation
+
+**Install from the Debian package (GitHub Releases):**
+
+A ready-to-install `.deb` is published automatically on the [Releases](https://github.com/behzad-njf/jalali-calendar/releases) page. Download `xfce4-persian-calendar_*.deb` and run:
+
+```sh
+sudo apt install ./xfce4-persian-calendar_*.deb
+xfce4-panel -r
+```
+
+Then right-click the panel → **Panel** → **Add New Items…** → **Persian Calendar**, or run `xfce4-panel --add=persian-calendar`. Using `apt install ./file.deb` instead of `dpkg -i` pulls in the runtime dependencies automatically. Release packages are built on Ubuntu 24.04 (compatible with Ubuntu 24.04+ and Debian 13+ on amd64); on older distributions install from source with `./install.sh`.
 
 Build requirements:
 
@@ -460,6 +484,8 @@ dpkg-buildpackage -us -uc
 ```
 
 The `xfce4-persian-calendar` package installs the plugin module, panel descriptor, application desktop entry, icon and compiled translation catalogs.
+
+For an automatic release, bump the version in both `meson.build` and `debian/changelog`. After the tests pass, the CI workflow creates tag `v<version>` and publishes the `.deb`, source tarball and `SHA256SUMS` to a GitHub Release. To trigger it manually: **Actions** → **CI** → **Run workflow**.
 
 ### Configuration
 
